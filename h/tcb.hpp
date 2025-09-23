@@ -27,6 +27,7 @@ public:
     long getPid() const { return myPid; }
     uint64 getTimeSlice() const { return timeSlice; }
     static TCB *createThread(TCB::Body body, void* arg);
+    static TCB *createThread2(TCB::Body body, void* arg);
     static void yield();
     static void dispatch();
     static int exit();

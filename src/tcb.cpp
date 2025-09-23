@@ -13,6 +13,11 @@ TCB *TCB::createThread(TCB::Body body, void* arg) {
     return thr;
 }
 
+TCB *TCB::createThread2(TCB::Body body, void* arg) {
+    TCB* thr = new TCB(body, arg);
+    return thr;
+}
+
 void TCB::yield() {
     uint64 op = THREAD_DISPATCH_; // 0x13
     __asm__ volatile ("mv a0, %[x]" : : [x] "r" (op));

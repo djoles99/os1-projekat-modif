@@ -67,6 +67,20 @@ void Riscv::handleSupervisorTrap() {
                 __asm__ volatile ("sd a0, 80(s0)");
                 break;
             }
+            case THREAD_CREATE2_: {// 0x17
+                auto handle = (TCB**) a1arg;
+                void (*start_routine)(void*);
+                start_routine=reinterpret_cast<void(*)(void*)>(a2arg);
+                auto arg=(void* )a3arg;
+//                auto stk = (uint64*)a4arg;//new uint64[STACK_SIZE]
+                *handle = TCB::createThread2(start_routine, arg);
+                int res = (*handle) ? 0 : -1;
+//                if(*handle != nullptr) res = 0;
+//                else res = -1;
+                __asm__ volatile ("mv a0, %0" : : "r" (res));
+                __asm__ volatile ("sd a0, 80(s0)");
+                break;
+            }
             case THREAD_EXIT_: {// 0x12
                 uint64 res = TCB::exit();
                 __asm__ volatile ("mv a0, %0" : : "r" (res));

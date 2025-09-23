@@ -13,7 +13,7 @@ Thread::Thread() {
 Thread::Thread(void(*b)(void*), void*a) {
     body = b;
     arg = a;
-    thread_create(&myHandle, body, arg);
+    thread_create2(&myHandle, body, arg);
     myHandle->cppThread = this;
 }
 
