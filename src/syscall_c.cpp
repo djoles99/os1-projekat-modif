@@ -63,6 +63,23 @@ int thread_create(thread_t *handle, void (*start_routine)(void *), void *arg) {
     return res;
 }
 
+int thread_create2(thread_t *handle, void (*start_routine)(void *), void *arg) {
+    uint64 volatile res;
+    uint64 volatile op = THREAD_CREATE2_;
+//    void* stack;
+//    stack = new uint64[DEFAULT_STACK_SIZE/4];
+//    __asm__ volatile ("mv a7, %[x]" : : [x] "r" (stack));
+    __asm__ volatile ("mv a6, %[x]" : : [x] "r" (arg));
+    __asm__ volatile ("mv a2, %[x]" : : [x] "r" (start_routine));
+    __asm__ volatile ("mv a1, %[x]" : : [x] "r" (handle));
+    __asm__ volatile ("mv a0, %[x]" : : [x] "r" (op));
+    __asm__ volatile ("ecall");//  a0???
+    //
+    __asm__ volatile ("mv %[x], a0" : [x] "=r" (res));
+
+    return res;
+}
+
 int thread_exit() {
     uint64 res, op = THREAD_EXIT_;
     __asm__ volatile ("mv a0, %[x]" : : [x] "r" (op));
