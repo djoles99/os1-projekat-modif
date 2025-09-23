@@ -79,6 +79,13 @@ void thread_dispatch() {
     __asm__ volatile ("ecall");
 }
 
+void thread_join(thread_t *hndl) {
+    uint64 op = THREAD_JOIN_;
+    __asm__ volatile ("mv a1, %[x]" : : [x] "r" (hndl));
+    __asm__ volatile ("mv a0, %[x]" : : [x] "r" (op));
+    __asm__ volatile ("ecall");
+}
+
 int sem_open(sem_t *handle, unsigned int init) {
     uint64 res, op = SEM_OPEN_;
     __asm__ volatile ("mv a2, %[x]" : : [x] "r" (init));

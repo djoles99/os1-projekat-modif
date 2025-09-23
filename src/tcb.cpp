@@ -44,3 +44,6 @@ void TCB::threadWrapper() {
     TCB::yield();
 }
 
+void TCB::join(thread_t *hndl) {
+    while (!(*hndl)->isFinished()) TCB::dispatch();
+}

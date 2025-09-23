@@ -23,6 +23,7 @@ public:
     int start();
     static void dispatch();
     static int sleep(time_t);
+    void join();
 };
 
 class Semaphore {

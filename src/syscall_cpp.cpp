@@ -24,6 +24,10 @@ int Thread::start() {
     return 0;
 }
 
+void Thread::join() {
+    if (myHandle) thread_join(&myHandle);
+}
+
 void Thread::dispatch() { thread_dispatch(); }
 
 int Thread::sleep(time_t) { return 0; }

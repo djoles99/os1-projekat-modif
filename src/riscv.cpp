@@ -77,6 +77,11 @@ void Riscv::handleSupervisorTrap() {
                 TCB::dispatch();
                 break;
             }
+            case THREAD_JOIN_: {// 0x14
+                auto handle = (TCB**) a1arg;
+                TCB::join(handle);
+                break;
+            }
             case SEM_OPEN_: {// 0x21
                 auto init = (unsigned int) a2arg;
                 auto handle = (sem_t*) a1arg;

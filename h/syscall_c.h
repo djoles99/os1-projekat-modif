@@ -19,11 +19,11 @@ typedef TCB* thread_t;
 int thread_create(thread_t* handle, void(*start_routine)(void*), void*arg); //0x11
 int thread_exit(); //0x12
 void thread_dispatch(); //0x13
-// void thread_join(thread_t handle); //0x14
+void thread_join(thread_t* handle); //0x14
 const uint64 THREAD_CREATE_ = 0x11;
 const uint64 THREAD_EXIT_ = 0x12;
 const uint64 THREAD_DISPATCH_ = 0x13;
-// const uint64 THREAD_JOIN_ = 0x14;
+const uint64 THREAD_JOIN_ = 0x14;
 
 typedef Sem* sem_t;
 int sem_open(sem_t* handle, unsigned init); //0x21
