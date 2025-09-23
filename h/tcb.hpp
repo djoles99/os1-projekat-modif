@@ -31,7 +31,7 @@ public:
     static void yield();
     static void dispatch();
     static int exit();
-    void join(thread_t* hndl);
+    static void join(thread_t* hndl);
     static TCB *running;
     Thread* cppThread;
 private:
