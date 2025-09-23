@@ -6,10 +6,25 @@ TCB *TCB::running = nullptr;
 int TCB::timeSliceCounter = 0;
 long TCB::gPid = 0;
 long TCB::tcbCount = 0;
+List<TCB> TCB::blockedThrs;
+int TCB::maxThrds = 5;
+int TCB::currThreads = -1;
+
+void TCB::SetMaximumThreads(int num_of_threads) {
+    maxThrds = num_of_threads;
+}
 
 TCB *TCB::createThread(TCB::Body body, void* arg) {
     TCB* thr = new TCB(body, arg);
-    if(!thr->isMain()) { Scheduler::put(thr); }
+    if(!thr->isMain()) {
+        if (currThreads >= maxThrds) {
+            blockedThrs.addFirst(thr);
+        }
+        else {
+            Scheduler::put(thr);
+        }
+        currThreads++;
+    }
     return thr;
 }
 
@@ -40,6 +55,10 @@ void TCB::threadWrapper() {
     Riscv::popSppSpie();
     running->isMain() ? running->cppThread->run() : running->body(running->arg);
     running->setFinished(true);
+    currThreads--;
+    if (!blockedThrs.isEmpty()) {
+        Scheduler::put(blockedThrs.removeLast());
+    }
     tcbCount--;
     TCB::yield();
 }

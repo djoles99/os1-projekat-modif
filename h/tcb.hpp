@@ -12,8 +12,12 @@ typedef TCB* thread_t;
 // Thread Control Block
 class TCB {
 public:
+    static void SetMaximumThreads(int num_of_threads);
     using Body = void (*)(void*);
+    static List<TCB> blockedThrs;
     static int timeSliceCounter;
+    static int maxThrds;
+    static int currThreads;
     static long gPid;
     static long tcbCount;
     ~TCB() {
