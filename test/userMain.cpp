@@ -31,7 +31,7 @@
 #endif
 
 void userMain() {
-    printString("Unesite broj testa? [1-7]\n");
+    printString("Unesite broj testa? [1-8]\n");
     int test = getc() - '0';
     getc(); // Enter posle broja
 
@@ -99,6 +99,11 @@ void userMain() {
             printString("Test se nije uspesno zavrsio\n");
             printString("TEST 7 (zadatak 2., testiranje da li se korisnicki kod izvrsava u korisnickom rezimu)\n");
 #endif
+            break;
+        case 8:
+#include "modif_mat.hpp"
+            modif_mat();
+            printString("TEST 8 (mat i histogram)\n");
             break;
         default:
             printString("Niste uneli odgovarajuci broj za test\n");

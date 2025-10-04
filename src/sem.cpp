@@ -25,10 +25,10 @@ int Sem::wait() {
 //            printInt(TCB::tcbCount);
 //            printInt(blockedTCBs.getSize());
 //            printString("\n");
-            if (TCB::tcbCount - 2 == blockedTCBs.getSize()) {
-                signal();
-                return 1;
-            }
+//            if (TCB::tcbCount - 2 == blockedTCBs.getSize()) {
+//                signal();
+//                return 1;
+//            }
             TCB::running->setBlocked(true);
             blockedTCBs.addLast(TCB::running);
             TCB::dispatch();
